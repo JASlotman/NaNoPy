@@ -347,7 +347,8 @@ class Mainloop:
         """Clear a live canvas, or do nothing after its window has closed."""
         if not self._canvas_is_active(canvas):
             return False
-        SDL_SetRenderDrawColor(canvas.renderer, 0, 0, 0, 255)
+        c = canvas.color
+        SDL_SetRenderDrawColor(canvas.renderer, c.r, c.g, c.b, c.a)
         SDL_RenderClear(canvas.renderer)
         return True
 
@@ -487,7 +488,8 @@ class Mainloop:
                 raise RuntimeError(f"Unable to enable texture blending: {self._sdl_error()}")
             if SDL_SetRenderTarget(canvas.renderer, texture) != 0:
                 raise RuntimeError(f"Unable to select render texture: {self._sdl_error()}")
-            if SDL_SetRenderDrawColor(canvas.renderer, 0, 0, 0, 255) != 0:
+            c = canvas.color
+            if SDL_SetRenderDrawColor(canvas.renderer, c.r, c.g, c.b, c.a) != 0:
                 raise RuntimeError(f"Unable to set initial canvas color: {self._sdl_error()}")
             if SDL_RenderClear(canvas.renderer) != 0:
                 raise RuntimeError(f"Unable to clear render texture: {self._sdl_error()}")

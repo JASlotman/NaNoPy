@@ -15,6 +15,7 @@ from sdl2 import (
     SDL_GetWindowSize,
 )
 
+from NaNoPy.classes.color import Color
 from NaNoPy.constants import DEFAULT_CODEC, RENDER_FLAGS
 
 if TYPE_CHECKING:
@@ -29,12 +30,13 @@ if TYPE_CHECKING:
 class CanvasNaive:
     """NaNoPy Canvas object.
 
-    canvas(name,xSize,ySize,*,xpos,ypos)
+    canvas(name,xSize,ySize,*,xpos,ypos,color)
     name: A string that defines the made canvas, each canvas should have a unique name
     xSize: The size in x of the canvas in pixels
     ySize: the size in y of the canvas in pixels
     xpos: the x position of the window (0 is the left)
     ypos: the y position of the window (0 is the top)
+    color: the background color the canvas starts with and is cleared to (default black)
 
     SDL is initialized lazily when a canvas is created.  Construction raises
     :class:`RuntimeError` with SDL's diagnostic when a window, renderer, or
@@ -52,10 +54,12 @@ class CanvasNaive:
         *,
         x_pos: int = -1,
         y_pos: int = -1,
+        color: Color = Color.black,
         driver: int = -1,
         mainloop: Mainloop,
     ) -> None:
         self.name = name
+        self.color = color
         self.listener: KeyListener | Listener | None = None
         self.NNP = mainloop
         self.window: WindowType | None = None

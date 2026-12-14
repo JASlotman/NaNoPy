@@ -10,12 +10,13 @@ NNP = Mainloop()
 class Canvas(CanvasNaive):
     """NaNoPy Canvas object
 
-    canvas(name, x_size, y_size, *, xpos, ypos)
+    canvas(name, x_size, y_size, *, xpos, ypos, color)
     name: A string that defines the made canvas, each canvas should have a unique name
     x_size: The size in x of the canvas in pixels
     y_size: the size in y of the canvas in pixels
     xpos: the x position of the window (0 is the left)
     ypos: the y position of the window (0 is the top)
+    color: the background color the canvas starts with and is cleared to (default black)
 
     """
 
@@ -27,9 +28,12 @@ class Canvas(CanvasNaive):
         *,
         xpos: int = -1,
         ypos: int = -1,
+        color: Color = Color.black,
         driver: int = -1,
     ) -> None:
-        super().__init__(name, x_size, y_size, x_pos=xpos, y_pos=ypos, driver=driver, mainloop=NNP)
+        super().__init__(
+            name, x_size, y_size, x_pos=xpos, y_pos=ypos, color=color, driver=driver, mainloop=NNP
+        )
 
 
 class Writer(WriterNaive):
